@@ -26,6 +26,11 @@ export const routes: Routes = [
                 path: 'admin',
                 loadComponent: () => import('./features/admin/admin').then(m => m.Admin),
                 canActivate: [() => import('./core/guards/auth-guard').then(m => m.authGuard)]
+            },
+            {
+                path: 'booking-steps',
+                loadChildren: () => import('./features/booking-steps/booking-steps-module').then(m => m.BookingStepsModule),
+                canActivate: [() => import('./core/guards/auth-guard').then(m => m.authGuard)]
             }
         ],
     },

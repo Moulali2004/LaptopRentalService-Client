@@ -89,43 +89,6 @@
                 </div>
             </div>
 
-            <!-- ── Add-ons section ───────────────────────────── -->
-            <div class="lr-detail-card">
-                <h2 class="lr-detail-card__title">
-                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-                        <path d="M10 3v14M3 10h14" stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                    Optional Add-ons
-                </h2>
-                <div class="lr-addons-grid">
-                    @for (addon of addons; track addon.id) {
-                    <div class="lr-addon-card" [class.lr-addon-card--selected]="selectedAddons.has(addon.id)"
-                        (click)="toggleAddon(addon.id)">
-                        <div class="lr-addon-card__check">
-                            <svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
-                                <path fill-rule="evenodd"
-                                    d="M10.28 2.28a.75.75 0 00-1.06 0L4.5 6.998 2.78 5.28a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.06 0l5.25-5.25a.75.75 0 000-1.06z"
-                                    clip-rule="evenodd" />
-                            </svg>
-                        </div>
-                        <div class="lr-addon-card__icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                                <path [attr.d]="addon.iconPath" stroke-linecap="round" stroke-linejoin="round" />
-                            </svg>
-                        </div>
-                        <div class="lr-addon-card__info">
-                            <span class="lr-addon-card__name">{{ addon.name }}</span>
-                            <span class="lr-addon-card__desc">{{ addon.desc }}</span>
-                        </div>
-                        <div class="lr-addon-card__price">
-                            <span class="lr-addon-card__price-val">₹{{ addon.pricePerDay }}</span>
-                            <span class="lr-addon-card__price-unit">/day</span>
-                        </div>
-                    </div>
-                    }
-                </div>
-            </div>
-
             <!-- ── Reviews section ──────────────────────────── -->
             <div class="lr-detail-card">
                 <h2 class="lr-detail-card__title">
@@ -233,30 +196,6 @@
 
                 <div class="lr-booking-panel__sep"></div>
 
-                <!-- Duration selector -->
-                <div class="lr-booking-panel__section">
-                    <label class="lr-booking-panel__label">Rental duration</label>
-                    <div class="lr-duration-tabs">
-                        @for (opt of durationOptions; track opt.value) {
-                        <button class="lr-duration-tab" type="button"
-                            [class.lr-duration-tab--active]="selectedDuration === opt.value"
-                            (click)="setDuration(opt.value)">
-                            {{ opt.label }}
-                        </button>
-                        }
-                    </div>
-                    <div class="lr-booking-panel__days-row">
-                        <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"
-                            aria-hidden="true">
-                            <rect x="1" y="2" width="12" height="11" rx="1.5" />
-                            <path d="M1 6h12M5 1v2M9 1v2" stroke-linecap="round" />
-                        </svg>
-                        <span>{{ rentalDays }} day{{ rentalDays > 1 ? 's' : '' }} rental</span>
-                    </div>
-                </div>
-
-                <div class="lr-booking-panel__sep"></div>
-
                 <!-- Selected add-ons summary -->
                 @if (selectedAddons.size > 0) {
                 <div class="lr-booking-panel__section">
@@ -272,62 +211,6 @@
                 </div>
                 <div class="lr-booking-panel__sep"></div>
                 }
-
-                <!-- Price breakdown -->
-                <div class="lr-booking-panel__section">
-                    <label class="lr-booking-panel__label">Price breakdown</label>
-                    <div class="lr-price-breakdown">
-                        <div class="lr-price-breakdown__row">
-                            <span>₹{{ laptop.pricePerDay }} × {{ rentalDays }} days</span>
-                            <span>₹{{ baseTotal }}</span>
-                        </div>
-                        @if (addonsTotal > 0) {
-                        <div class="lr-price-breakdown__row">
-                            <span>Add-ons</span>
-                            <span>₹{{ addonsTotal }}</span>
-                        </div>
-                        }
-                        <div class="lr-price-breakdown__row">
-                            <span>Security deposit</span>
-                            <span>₹{{ laptop.securityDeposit }}</span>
-                        </div>
-                        <div class="lr-price-breakdown__sep"></div>
-                        <div class="lr-price-breakdown__row lr-price-breakdown__row--total">
-                            <span>Total payable</span>
-                            <span>₹{{ grandTotal }}</span>
-                        </div>
-                        <p class="lr-price-breakdown__note">
-                            Deposit is fully refundable on return
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Delivery options -->
-                <div class="lr-booking-panel__section">
-                    <label class="lr-booking-panel__label">Delivery</label>
-                    <div class="lr-delivery-options">
-                        <label class="lr-delivery-option"
-                            [class.lr-delivery-option--active]="deliveryType === 'standard'">
-                            <input type="radio" name="delivery" value="standard" [(ngModel)]="deliveryType"
-                                (change)="calcTotal()" class="sr-only">
-                            <div class="lr-delivery-option__info">
-                                <span class="lr-delivery-option__name">Standard</span>
-                                <span class="lr-delivery-option__time">1–2 business days</span>
-                            </div>
-                            <span class="lr-delivery-option__price">₹100</span>
-                        </label>
-                        <label class="lr-delivery-option"
-                            [class.lr-delivery-option--active]="deliveryType === 'express'">
-                            <input type="radio" name="delivery" value="express" [(ngModel)]="deliveryType"
-                                (change)="calcTotal()" class="sr-only">
-                            <div class="lr-delivery-option__info">
-                                <span class="lr-delivery-option__name">Express</span>
-                                <span class="lr-delivery-option__time">Same / next day</span>
-                            </div>
-                            <span class="lr-delivery-option__price">₹250</span>
-                        </label>
-                    </div>
-                </div>
 
                 <!-- CTA buttons -->
                 <div class="lr-booking-panel__ctas">

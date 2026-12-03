@@ -182,12 +182,9 @@ export class LaptopDetail implements OnInit {
  
   proceedToBooking(): void {
     if (!this.laptop) return;
-    this.router.navigate(['/booking'], {
+    this.router.navigate(['/booking-steps'], {
       queryParams: {
         laptopId:  this.laptop._id,
-        days:      this.rentalDays,
-        delivery:  this.deliveryType,
-        addons:    Array.from(this.selectedAddons).join(','),
       }
     });
   }

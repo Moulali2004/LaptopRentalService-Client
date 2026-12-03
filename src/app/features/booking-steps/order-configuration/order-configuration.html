@@ -1,0 +1,42 @@
+<h1 style="text-align: center;">Order Configuration</h1>
+<h2>Laptop ID: {{ lapId }}</h2>
+
+@if(laptopDetails) {
+    <div class="card p-4">
+        <p>{{ laptopDetails.name }}</p>
+        <p>{{ laptopDetails.brand }}</p>
+        <p>{{ laptopDetails.pricePerDay }}</p>
+        <p>{{ laptopDetails.category }}</p>
+    </div>
+}
+
+<div class="card p-4">
+    <h4>Rental Duration</h4>
+    <div class="mb-3">
+        <label class="fw-semibold mb-2 d-block">Pickup Date</label>
+        <p-datepicker [(ngModel)]="pickupDate" [showIcon]="true" iconDisplay="input" inputId="pickupDate"></p-datepicker>
+    </div>
+    <div class="mb-4">
+        <label class="fw-semibold mb-2 d-block">Select Quick Duration</label>
+        <div class="d-flex flex-wrap gap-2">
+            <p-button label="1 Day" severity="secondary" (onClick)="selectedQuickDuration(1)"></p-button>
+            <p-button label="3 Days" severity="secondary" (onClick)="selectedQuickDuration(3)"></p-button>
+            <p-button label="1 Week" severity="secondary" (onClick)="selectedQuickDuration(7)"></p-button>
+            <p-button label="2 Weeks" severity="secondary" (onClick)="selectedQuickDuration(14)"></p-button>
+            <p-button label="1 Month" severity="secondary" (onClick)="selectedQuickDuration(30)"></p-button>
+        </div>
+    </div>
+    <div class="mb-3">
+        <label class="fw-semibold mb-2 d-block">Return Date</label>
+        <p-datepicker [(ngModel)]="returnDate" [showIcon]="true" iconDisplay="input" inputId="returnDate"></p-datepicker>
+    </div>
+</div>
+
+<div class="card p-4">
+    <h1>AddOns:</h1>
+    <p>Additional features or services you can add to your laptop rental.</p>
+</div>
+
+<div>
+    <app-order-price-summary></app-order-price-summary>
+</div>
